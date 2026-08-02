@@ -59,7 +59,6 @@ fun EcoRecoverApp(
     } else {
         Screen.Login.route
     }
-
     AppScaffold(navController = navController) { padding ->
 
         NavHost(
