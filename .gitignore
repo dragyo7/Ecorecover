@@ -93,3 +93,15 @@ screen.png
 *.key
 secrets.json
 google-services.json
+#################################################
+# Local-only files (kept out of the repo)
+#################################################
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.history/
+artifacts/
+*.log
+emulator_log.txt
