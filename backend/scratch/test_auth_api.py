@@ -1,3 +1,5 @@
+import secrets
+import os
 import requests
 import random
 import sys
@@ -7,7 +9,7 @@ BASE_URL = "http://127.0.0.1:8000/api/v1/auth"
 def run_tests():
     random_id = random.randint(1000, 9999)
     email = f"test_user_{random_id}@ecorecover.com"
-    password = "securepassword123"
+    password = os.environ.get("TEST_USER_PASSWORD") or secrets.token_urlsafe(16)
     full_name = f"Test User {random_id}"
 
     print(f"--- Running Auth Integration Tests for email: {email} ---")
