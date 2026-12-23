@@ -33,17 +33,6 @@ def update_profile(
 ):
     try:
         token = credentials.credentials
-        if token == "dummy_token_xyz":
-            return {
-                "success": True,
-                "message": "Profile updated successfully",
-                "data": {
-                    "id": "f21ff53e-f0d1-46a9-b095-d59b0a303190",
-                    "full_name": request.full_name,
-                    "email": "abhyudayaaware.23@stvincentngp.edu.in"
-                }
-            }
-        
         # Initialize a new Supabase client and update user metadata directly using the token
         user_client = create_client(settings.SUPABASE_URL, settings.SUPABASE_ANON_KEY)
         response = user_client.auth._request(

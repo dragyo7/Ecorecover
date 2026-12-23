@@ -2,6 +2,7 @@
 
 An Android app for selling e-waste responsibly: look up a device, get an estimated value from its recoverable metals, book a pickup and track the order.
 
+[![CI](https://github.com/dragyo7/Ecorecover/actions/workflows/ci.yml/badge.svg)](https://github.com/dragyo7/Ecorecover/actions/workflows/ci.yml)
 ![Kotlin](https://img.shields.io/badge/Android-Kotlin-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
@@ -20,15 +21,15 @@ E-waste is one of the fastest-growing waste streams, and most people have no ide
 | Area | What the app does |
 |---|---|
 | **Accounts** | Sign up, email verification, login, profile |
-| **Discover** | Search a catalogue of devices from an e-waste dataset |
-| **Value estimate** | Estimates a device's worth from its metal content and current metal prices |
+| **Discover** | Search 20 devices from a synthetic e-waste dataset |
+| **Value estimate** | Estimates a device's worth from its metal content and a saved snapshot of metal prices (June 2026) |
 | **Pickup** | Book a pickup appointment and see it in your history |
 | **Orders** | Create an order, view transactions and order details |
-| **Payments** | Razorpay checkout (test mode only) |
+| **Payments** | Simulated: opens the Razorpay checkout screen, but no money moves and the server does not verify payments |
 | **Rewards** | Reward points for recycling |
 | **Market** | Metal price history |
 
-Tracking is a prototype; OCR scanning and ML-based valuation are planned.
+The device data is synthetic, so estimates show the method and are not real quotes. Tracking is a prototype; OCR scanning and ML-based valuation are planned.
 
 ## Architecture
 
@@ -63,6 +64,8 @@ uvicorn app.main:app --reload        # API docs at http://localhost:8000/docs
 
 > The original Railway deployment is offline, so the app needs a backend you run yourself.
 
+**[How it works inside](docs/INTERNALS.md)**: the valuation formula, access rules, what is simulated and known gaps.
+
 ## Project structure
 
 ```
@@ -83,7 +86,7 @@ backend/
 |---|---|
 | Android app, FastAPI backend, auth, search, value estimate, pickup, orders | Done |
 | Tracking | Prototype |
-| Payments | Razorpay sandbox |
+| Payments | Simulated |
 | OCR scan, ML valuation | Planned |
 
 ## Author
