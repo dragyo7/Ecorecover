@@ -105,3 +105,6 @@ __pycache__/
 artifacts/
 *.log
 emulator_log.txt
+
+# Release builds belong in GitHub Releases, not in git
+android/app/release/

@@ -4,10 +4,10 @@ from app.core.supabase import supabase
 class AppointmentService:
 
     @staticmethod
-    def create(data: dict):
+    def create(data: dict, user_id: str):
 
-        if not data.get("user_id"):
-            data.pop("user_id", None)
+        # Owner comes from the verified token, never from the request body
+        data["user_id"] = user_id
 
         response = (
             supabase
@@ -23,12 +23,13 @@ class AppointmentService:
         }
 
     @staticmethod
-    def list():
+    def list(user_id: str):
 
         response = (
             supabase
             .table("appointments")
             .select("*")
+            .eq("user_id", user_id)
             .order("created_at", desc=True)
             .execute()
         )

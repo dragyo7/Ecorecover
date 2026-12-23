@@ -26,7 +26,6 @@ class AuthInterceptor : Interceptor {
 
         // Attach Authorization header only when a non‑empty token exists.
         val token = sessionManager?.getToken()
-        android.util.Log.d("HistoryTrace", "Token retrieved: ${if (token.isNullOrBlank()) "<empty>" else token}")
         if (!token.isNullOrBlank()) {
             requestBuilder.addHeader("Authorization", "Bearer $token")
         }

@@ -44,7 +44,13 @@ def verify_payment(request: dict, current_user=Depends(get_current_user)):
         
     try:
         # Update the appointment status in Supabase to "Completed"
-        supabase.table("appointments").update({"status": "Completed"}).eq("id", appointment_id).execute()
+        # Only the owner can complete their own booking
+        updated = supabase.table("appointments").update({"status": "Completed"}).eq("id", appointment_id).eq("user_id", current_user.id).execute()
+        if not updated.data:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Appointment not found"
+            )
         
         # Prepare transaction record
         tx_record = {
@@ -74,6 +80,8 @@ def verify_payment(request: dict, current_user=Depends(get_current_user)):
             "message": "Payment verified and payout released successfully",
             "data": tx_record
         }
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
